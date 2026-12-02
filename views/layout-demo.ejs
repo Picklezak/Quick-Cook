@@ -1,0 +1,77 @@
+<%- include('partials/header') %>
+
+<!-- Page 7: Base layout demo. Shows how header.ejs and footer.ejs wrap every page -->
+<section class="page-header">
+  <div class="container py-4">
+    <h1 class="mb-1">Base Layout Demo</h1>
+    <p class="mb-0 text-muted">
+      Every page shares one header and one footer. Each is written once, as a partial,
+      and pulled into each page with <code>include()</code>.
+    </p>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <h2 class="h5 mb-3">How this page is put together</h2>
+      <div class="layout-diagram">
+        <div class="layout-block layout-shared">
+          <code>views/partials/header.ejs</code>
+          <span class="small">&lt;head&gt;, CSS links and the navbar (the teal bar at the top of this page)</span>
+        </div>
+        <div class="layout-block layout-page">
+          <code>views/layout-demo.ejs</code>
+          <span class="small">Only the content that belongs to this page</span>
+        </div>
+        <div class="layout-block layout-shared">
+          <code>views/partials/footer.ejs</code>
+          <span class="small">The footer, Bootstrap JS and the closing &lt;/body&gt;&lt;/html&gt; tags</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <h2 class="h5 mb-3">The page template</h2>
+<pre class="code-block"><code>&lt;%- include('partials/header') %&gt;
+
+&lt;section class="container"&gt;
+  &lt;h1&gt;Base Layout Demo&lt;/h1&gt;
+  ... content for this page only ...
+&lt;/section&gt;
+
+&lt;%- include('partials/footer') %&gt;</code></pre>
+      <p class="small text-muted mb-0">
+        <code>&lt;%-</code> prints the partial's HTML without escaping it, so the browser treats it as
+        markup. <code>&lt;%=</code> escapes its output and is used for data such as recipe names.
+        Change the navbar in <code>header.ejs</code> once and every page updates.
+      </p>
+    </div>
+  </div>
+
+  <h2 class="h5 mt-5 mb-3">Pages that use this layout</h2>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle bg-white shadow-sm rounded-3 overflow-hidden">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Page</th>
+          <th scope="col">Route</th>
+          <th scope="col">View file</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const page of pages) { %>
+          <tr>
+            <td><%= page.num %></td>
+            <td><a href="<%= page.href %>"><%= page.name %></a></td>
+            <td><code><%= page.route %></code></td>
+            <td><code>views/<%= page.view %></code></td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

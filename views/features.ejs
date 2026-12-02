@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+
+<!-- Page 3: Features / Info. Both lists are arrays from the context, drawn with for-loops + partials -->
+<section class="page-header">
+  <div class="container py-4">
+    <h1 class="mb-1">Features</h1>
+    <p class="mb-0 text-muted">What <%= appName %> gives you, and every recipe in the guide.</p>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="row g-4">
+    <% for (const feature of features) { %>
+      <div class="col-sm-6 col-lg-3">
+        <%- include('partials/featureCard', { feature: feature }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<section class="container pb-4">
+  <div class="d-flex justify-content-between align-items-end mb-3">
+    <h2 class="h3 mb-0">All recipes</h2>
+    <span class="text-muted small"><%= recipes.length %> recipes</span>
+  </div>
+  <div class="row g-4">
+    <% for (const recipe of recipes) { %>
+      <div class="col-sm-6 col-lg-4">
+        <%- include('partials/recipeCard', { recipe: recipe }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

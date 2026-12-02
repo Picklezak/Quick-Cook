@@ -1,0 +1,14 @@
+<div class="card h-100 shadow-sm recipe-card">
+  <div class="card-body d-flex flex-column">
+    <span class="badge badge-category align-self-start mb-2"><%= recipe.category %></span>
+    <h3 class="h5 card-title"><%= recipe.title %></h3>
+    <p class="card-text text-muted small"><%= recipe.summary %></p>
+    <div class="d-flex gap-3 small text-muted mb-3">
+      <span><i class="bi bi-clock me-1"></i><%= recipe.minutes %> min</span>
+      <span><i class="bi bi-cash-coin me-1"></i><%= recipe.costPerServing.toFixed(2) %> JOD</span>
+    </div>
+    <a href="/recipes/<%= recipe.id %>" class="btn btn-outline-primary btn-sm mt-auto align-self-start">
+      View recipe <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+</div>

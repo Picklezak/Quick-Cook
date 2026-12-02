@@ -1,0 +1,75 @@
+<%- include('partials/header') %>
+
+<!-- Page 1: Home. Every EJS variable below comes from res.render('index', {...}) in app.js -->
+<section class="hero text-white">
+  <div class="container py-5">
+    <div class="row align-items-center g-4 py-lg-4">
+      <div class="col-lg-7">
+        <p class="text-uppercase small fw-semibold opacity-75 mb-2">Quick Cooking Guide for Students</p>
+        <h1 class="display-4 fw-bold mb-3"><%= appName %></h1>
+        <p class="lead mb-4"><%= tagline %></p>
+        <a href="/features" class="btn btn-accent btn-lg me-2 mb-2">Browse recipes</a>
+        <a href="/about" class="btn btn-outline-light btn-lg mb-2">About the project</a>
+      </div>
+      <div class="col-lg-5">
+        <div class="row g-3 text-center">
+          <div class="col-4 col-lg-12">
+            <div class="hero-stat">
+              <div class="hero-stat-num"><%= recipeCount %></div>
+              <div class="small">recipes</div>
+            </div>
+          </div>
+          <div class="col-4 col-lg-6">
+            <div class="hero-stat">
+              <div class="hero-stat-num">&le; <%= maxMinutes %></div>
+              <div class="small">minutes each</div>
+            </div>
+          </div>
+          <div class="col-4 col-lg-6">
+            <div class="hero-stat">
+              <div class="hero-stat-num"><%= minCost.toFixed(2) %></div>
+              <div class="small">JOD per serving, from</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="p-4 h-100 rounded-3 bg-white shadow-sm">
+        <h2 class="h4"><i class="bi bi-exclamation-circle text-accent me-2"></i>The problem</h2>
+        <p class="mb-0"><%= problem %></p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="p-4 h-100 rounded-3 bg-white shadow-sm">
+        <h2 class="h4"><i class="bi bi-lightbulb text-brand me-2"></i>Our solution</h2>
+        <p class="mb-0"><%= solution %></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container pb-4">
+  <h2 class="h4 mb-4">How it works</h2>
+  <div class="row g-4">
+    <div class="col-md-4 d-flex gap-3">
+      <span class="step-num">1</span>
+      <div><strong>Pick a recipe</strong><br><span class="text-muted">Choose by time, cost or meal.</span></div>
+    </div>
+    <div class="col-md-4 d-flex gap-3">
+      <span class="step-num">2</span>
+      <div><strong>Check the tools</strong><br><span class="text-muted">Each recipe lists exactly what you need.</span></div>
+    </div>
+    <div class="col-md-4 d-flex gap-3">
+      <span class="step-num">3</span>
+      <div><strong>Follow the steps</strong><br><span class="text-muted">Short numbered steps, no guesswork.</span></div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,81 @@
+<%- include('partials/header') %>
+
+<!-- Page 5: Contact (static). The form is not sent to the server until Phase 2 -->
+<section class="page-header">
+  <div class="container py-4">
+    <h1 class="mb-1">Contact us</h1>
+    <p class="mb-0 text-muted">Got a cheap recipe that saved your week, or spotted a mistake? Tell the team.</p>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="row g-5">
+    <div class="col-lg-7">
+      <div id="formNotice" class="alert alert-info d-none" role="status">
+        <i class="bi bi-info-circle me-1"></i>
+        Thanks! This form is static in Phase 1, so nothing was sent. It will be connected to the server in Phase 2.
+      </div>
+
+      <form id="contactForm" class="card card-body border-0 shadow-sm p-4" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+            <div class="invalid-feedback">Please enter your name.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" name="email" required>
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+          <div class="col-12">
+            <label for="topic" class="form-label">Topic</label>
+            <select class="form-select" id="topic" name="topic">
+              <option>Suggest a recipe</option>
+              <option>Report a problem</option>
+              <option>General question</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label for="message" class="form-label">Message</label>
+            <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+            <div class="invalid-feedback">Please write a message.</div>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary px-4">
+              <i class="bi bi-send me-1"></i> Send message
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card border-0 bg-brand-tint">
+        <div class="card-body p-4">
+          <h2 class="h5 mb-3">Reach the team</h2>
+          <p class="mb-2"><i class="bi bi-envelope me-2 text-brand"></i><%= contact.email %></p>
+          <p class="mb-2"><i class="bi bi-geo-alt me-2 text-brand"></i><%= contact.location %></p>
+          <p class="mb-0"><i class="bi bi-clock me-2 text-brand"></i><%= contact.hours %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Phase 1: no server route receives this form yet.
+  // Stop the browser from submitting it and show a notice instead.
+  document.getElementById('contactForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!this.checkValidity()) {
+      this.classList.add('was-validated');
+      return;
+    }
+    document.getElementById('formNotice').classList.remove('d-none');
+    this.reset();
+    this.classList.remove('was-validated');
+  });
+</script>
+
+<%- include('partials/footer') %>

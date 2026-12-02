@@ -1,0 +1,208 @@
+/* Quick Cook — custom styles on top of Bootstrap 5 */
+
+:root {
+  --brand: #1d6f75;
+  --brand-dark: #134e52;
+  --brand-tint: #e7f3f3;
+  --accent: #f08a24;
+  --accent-dark: #d4731a;
+
+  --bs-body-bg: #f7f9f9;
+  --bs-link-color-rgb: 29, 111, 117;
+  --bs-link-hover-color-rgb: 19, 78, 82;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  color: #12393c;
+}
+.hero h1,
+.hero .h1 {
+  color: #fff;
+}
+
+/* ---- Brand helpers ---- */
+.bg-brand { background-color: var(--brand); }
+.bg-brand-tint { background-color: var(--brand-tint); }
+.text-brand { color: var(--brand); }
+.text-accent { color: var(--accent); }
+
+/* ---- Buttons (re-colour Bootstrap's primary to the brand) ---- */
+.form-control,
+.form-select {
+  background-color: #ffff;
+}
+.btn-primary {
+  background-image: none;
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: var(--brand-dark);
+  --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-bg: var(--brand-dark);
+  --bs-btn-active-border-color: var(--brand-dark);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: var(--brand);
+  --bs-btn-hover-border-color: var(--brand);
+  --bs-btn-active-bg: var(--brand-dark);
+  --bs-btn-active-border-color: var(--brand-dark);
+}
+.btn-accent {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--accent-dark);
+  --bs-btn-hover-border-color: var(--accent-dark);
+  --bs-btn-active-bg: var(--accent-dark);
+}
+
+/* ---- Hero (home page) ---- */
+.hero {
+  background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 60%, #2a8f8f 100%);
+}
+.hero-stat {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 1rem;
+  padding: 1.25rem 0.75rem;
+}
+.hero-stat-num {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* ---- Page header band (inner pages) ---- */
+.page-header {
+  background: var(--brand-tint);
+  border-bottom: 1px solid #d6e9e9;
+}
+
+/* ---- Cards ---- */
+.card {
+  --bs-card-bg: #fff;
+}
+.feature-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  background: var(--brand-tint);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+}
+.recipe-card {
+  border: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.recipe-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.6rem 1.2rem rgba(0, 0, 0, 0.1) !important;
+}
+.badge-category {
+  background: #fff1e3;
+  color: #a85510;
+  font-weight: 600;
+}
+
+/* ---- Recipe detail ---- */
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #fff;
+  border: 1px solid #d6e9e9;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.9rem;
+}
+.ingredient-list {
+  list-style: none;
+  padding: 0;
+  columns: 2 16rem;
+  column-gap: 2rem;
+}
+.ingredient-list li {
+  padding: 0.4rem 0 0.4rem 1.4rem;
+  position: relative;
+  break-inside: avoid;
+}
+.ingredient-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.85rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.step-list {
+  list-style: none;
+  padding: 0;
+}
+.step-list li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+.step-num {
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.tip-box {
+  background: #fff6ec;
+  border-left: 4px solid var(--accent);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+}
+
+/* ---- Layout demo ---- */
+.layout-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.layout-block {
+  border: 2px dashed;
+  border-radius: 0.6rem;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.layout-shared {
+  border-color: var(--brand);
+  background: var(--brand-tint);
+}
+.layout-page {
+  border-color: #adb5bd;
+  background: #fff;
+  min-height: 8rem;
+  justify-content: center;
+}
+.code-block {
+  background: #1f2a2b;
+  color: #e3f1f1;
+  padding: 1rem 1.25rem;
+  border-radius: 0.6rem;
+  font-size: 0.85rem;
+}
+
+/* ---- Footer ---- */
+.site-footer {
+  background: var(--brand-dark);
+  color: rgba(255, 255, 255, 0.85);
+}
